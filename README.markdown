@@ -1,29 +1,30 @@
-# My Brain Sucks, So I Built an AI Assistant
+# AI Calendar Assistant
 
-I never know what’s next—or the due dates for my homework—so I built this thing.  
-It’s like an AI task assistant that stops me from vanishing off the face of the earth.
+A desktop reminder app for Windows that reads a daily timetable from a JSON file, sends notifications, and asks a language model (through OpenRouter) to write a short journal entry.
 
-This isn’t just another boring to-do list app.  
-The app reads your calendar, sends desktop notifications, and—here’s the fun part—uses an LLM (via [OpenRouter](https://openrouter.ai)) to write a sarcastic journal entry of your day when you shut it down.
+<p align="center"><img src="docs/img/window.webp" width="400" alt="Small window listing timetable entries above an empty journal box"></p>
+<sub>The window with the sample timetable, run on Linux with a stand-in for the Windows sound module.</sub>
 
----
+## What it does
 
-## ✨ Features
+- Loads [`timetable.json`](timetable.json). It does not connect to a calendar service.
+- Checks every 30 minutes and notifies you about the current or next task.
+- On `Ctrl+C` in the terminal, asks how the day went and saves a journal entry.
 
-- **Nag Mode**  
-  Pulls your JSON tasks and sends desktop notifications every 30 minutes so you actually get things done.  
+## Run it
 
-- **AI Journal**  
-  When you close the app (`Ctrl+C`), it summarizes your day into a witty productivity log.  
+Needs Windows (`winsound`) and an `OPENROUTER_API_KEY` in `.env`. Set `journal_folder` in [`config.json`](config.json) first.
 
-- **Basic GUI**  
-  Displays upcoming tasks in a simple window. Backend > frontend here, so don’t expect fancy visuals.  
-
----
-
-## 🚀 Setup Guide
-
-### 1. Clone It
 ```bash
 git clone https://github.com/StealthTensor/AI-Calendar-Assistant
-cd Calander
+cd AI-Calendar-Assistant
+pip install requests python-dotenv colorama plyer pytz
+python main.py
+```
+
+## Limits
+
+- The Notify, Set Timezone and Exit buttons raise errors. The window is also too small to show them.
+- Times are labelled `LMT` because of how the time zone is applied, so they can be off by some minutes.
+- Without a key, the error message appears as the notification.
+- Model replies and notifications on real Windows were not tested.
